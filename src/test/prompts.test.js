@@ -171,4 +171,9 @@ A prompt
     const result = parseResult(text, "single");
     expect(result.tags).toEqual([]);
   });
+
+  it("throws a clear TypeError on null or non-string content", () => {
+    expect(() => parseResult(null, "single")).toThrow(TypeError);
+    expect(() => parseResult(undefined, "single")).toThrow("Model response was empty.");
+  });
 });

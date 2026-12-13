@@ -79,6 +79,9 @@ export function buildUser(
 }
 
 export function parseResult(text, mode) {
+  if (text == null || typeof text !== "string") {
+    throw new TypeError("Model response was empty.");
+  }
   const clean = text.replace(/```[a-z]*\n?/g, "").replace(/```/g, "");
 
   const extract = (header) => {

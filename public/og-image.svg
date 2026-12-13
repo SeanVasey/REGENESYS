@@ -23,6 +23,6 @@
     <text x="88" y="342" fill="#eef3ff" font-family="Inter, Arial, sans-serif" font-size="86" font-weight="700" letter-spacing="3">REGENESYS</text>
     <text x="88" y="410" fill="#a5b3d9" font-family="Inter, Arial, sans-serif" font-size="38">Visual Prompt Reverse-Engineering &amp; Generation System</text>
   </g>
-  <rect x="88" y="468" width="470" height="66" rx="33" fill="rgba(25,242,248,0.08)" stroke="#19f2f8"/>
-  <text x="124" y="512" fill="#19f2f8" font-family="Inter, Arial, sans-serif" font-size="34" letter-spacing="1">Prompt Generator · GPT-5 mini</text>
+  <rect x="88" y="468" width="660" height="66" rx="33" fill="rgba(25,242,248,0.08)" stroke="#19f2f8"/>
+  <text x="124" y="512" fill="#19f2f8" font-family="Inter, Arial, sans-serif" font-size="34" letter-spacing="1">Prompt Generator · GPT-6.1 Terra</text>
 </svg>

@@ -16,7 +16,7 @@
   <img src="https://img.shields.io/badge/node-%3E%3D22-brightgreen" alt="Node.js >= 22" />
   <img src="https://img.shields.io/badge/react-18-61DAFB?logo=react&logoColor=white" alt="React 18" />
   <img src="https://img.shields.io/badge/vite-6-646CFF?logo=vite&logoColor=white" alt="Vite 6" />
-  <img src="https://img.shields.io/badge/tests-65%20passing-brightgreen" alt="65 tests passing" />
+  <img src="https://img.shields.io/badge/tests-91%20passing-brightgreen" alt="91 tests passing" />
 </p>
 
 ---
@@ -48,8 +48,8 @@
 |-------|-----------|
 | Frontend | React 18, Vite 6 |
 | Styling | CSS-in-JS (inline styles with design tokens) |
-| AI Backend | OpenAI GPT-5 mini API (`gpt-5-mini-2025-08-07`) |
-| Testing | Vitest, React Testing Library (65 tests) |
+| AI Backend | OpenAI GPT-6.1 Terra API (`gpt-6.1-terra`; allowlisted rollback `gpt-6-luna` via `VITE_OPENAI_MODEL`) |
+| Testing | Vitest, React Testing Library (91 tests) |
 | Linting | ESLint 9 with React Hooks & Refresh plugins |
 | CI/CD | GitHub Actions (lint, test, build) |
 | Fonts | Bebas Neue, Reddit Sans, JetBrains Mono |
@@ -105,10 +105,11 @@ Documented in [`.env.example`](.env.example):
 
 | Variable | Description |
 |----------|-----------|
-| `VITE_OPENAI_API_KEY` | OpenAI API key for visual analysis (GPT-5 mini) |
+| `VITE_OPENAI_API_KEY` | OpenAI API key for visual analysis (GPT-6.1 Terra by default) |
+| `VITE_OPENAI_MODEL` | Allowlisted model id. Default `gpt-6.1-terra`. Allowed: `gpt-6.1-terra`, `gpt-6-luna`. Vite inlines `VITE_*` at build time — changing this requires a rebuild and redeploy. |
 
-For Vercel deployment, add `VITE_OPENAI_API_KEY` as an environment variable in
-your project settings. Also update Open Graph URLs in `index.html` to match
+For Vercel deployment, add `VITE_OPENAI_API_KEY` (and optionally `VITE_OPENAI_MODEL`) as environment variables in
+your project settings, then rebuild. Also update Open Graph URLs in `index.html` to match
 your production domain (`og:url`, `og:image`, `twitter:image`).
 
 ## Repository Structure

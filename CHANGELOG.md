@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Switched the visual-analysis model from `gpt-5-mini-2025-08-07` (shuts down Dec 11, 2026) to `gpt-6.1-terra`, with an allowlisted `VITE_OPENAI_MODEL` rollback hook to `gpt-6-luna` (rebuild required). Requests send `reasoning_effort: low` and `max_completion_tokens`. Empty or `finish_reason=length` completions retry once at a raised cap, then show a clear error. Deterministic 4xx responses are no longer retried.
 - Refreshed the app icon to the new turquoise circuit-brain design across the
   favicon, PWA/iOS home-screen icons, and the in-app logo. The full dark-tile
   `regenesys-icon.svg` now sources the favicon and home-screen icons, while the
