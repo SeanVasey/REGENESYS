@@ -93,3 +93,17 @@ describe("fetchWithRetry", () => {
     ).rejects.toThrow("HTTP Error 500");
   });
 });
+
+describe("fetchWithRetry non-retryable errors", () => {
+  it("does not retry client errors such as 400", async () => {
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: false,
+      status: 400,
+      json: () => Promise.resolve({ error: { message: "Unknown mode." } }),
+    });
+    vi.stubGlobal("fetch", fetchMock);
+
+    await expect(fetchWithRetry("/api/analyze", {})).rejects.toThrow("Unknown mode.");
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+});
