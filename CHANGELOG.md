@@ -7,7 +7,37 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+
+- OpenAI calls now run server-side. The browser posts to `POST /api/analyze`
+  (Vercel Function), which reads the key from the server-only
+  `OPENAI_API_KEY`. Previously the key was read from `VITE_OPENAI_API_KEY`,
+  which Vite builds into the public JavaScript bundle.
+- The server validates mode, platform, detail, variation settings, subject
+  length and image format/count, builds the prompts itself, and fixes the
+  model and token budget, so the route cannot be used as a general OpenAI
+  proxy. Cross-origin browser requests are rejected and a per-instance
+  limit of 10 requests per minute per client applies.
+- Upstream OpenAI error text is no longer passed to the client (auth errors
+  echo part of the key).
+
+### Upgrade notes
+
+- Set `OPENAI_API_KEY` in Vercel (Production and Preview) and in local `.env`.
+- Remove `VITE_OPENAI_API_KEY` everywhere. Any key ever stored under that name
+  was public in the deployed bundle and must be revoked in the OpenAI
+  dashboard and replaced.
+
 ### Added
+
+- `src/lib/images.js`: images are downscaled in the browser to OpenAI's
+  high-detail size before upload, keeping requests under the 4.5 MB Vercel
+  Function body limit with no change to what the model sees.
+- `vercel.json` with explicit build settings and a 120 s `maxDuration` for
+  `/api/analyze`.
+- Server route, image sizing and retry tests, including a regression test that
+  fails if client code references a `VITE_OPENAI` variable or calls OpenAI
+  directly.
 
 - Icon-integrity tests (`src/test/icons.test.js`): assert the served
   `public/*.svg` copies byte-match their canonical roots, that every raster
@@ -17,6 +47,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- `fetchWithRetry` no longer retries client errors (400, 401, 403, 404, 405,
+  413); 429 and 5xx are still retried.
+- `npm run lint` and CI now lint `api/` and `server/` as well as `src/`.
 - Refreshed the app icon to the new turquoise circuit-brain design across the
   favicon, PWA/iOS home-screen icons, and the in-app logo. The full dark-tile
   `regenesys-icon.svg` now sources the favicon and home-screen icons, while the

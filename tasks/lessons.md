@@ -1,5 +1,15 @@
 # Lessons Learned
 
+## 2026-12-19: OpenAI key moved server-side
+
+- **`VITE_*` is public**: Vite replaces every referenced `import.meta.env.VITE_*`
+  with its literal value at build time. A secret stored under a `VITE_` name
+  ships in the JavaScript bundle to every visitor. The 2026-03-12 note below
+  ("use `import.meta.env`") was wrong for secrets: API keys belong in a
+  server-side variable read by an API route.
+- **Vercel Function body limit**: requests over 4.5 MB never reach the
+  function. Moving uploads behind a function means downscaling images first.
+
 ## 2026-06-11: Repo Maintenance + iOS Safe Areas
 
 - **Update tests in the same PR as UI redesigns**: The v1.2 header/footer

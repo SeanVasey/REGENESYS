@@ -9,6 +9,13 @@ This manifest tracks major repository artifacts and governance files.
 - `index.html` — Vite entry HTML with app metadata.
 - `package.json` — Dependencies, scripts, and project metadata.
 
+## Server (`api/`, `server/`)
+
+- `api/analyze.js` — Vercel Function for `POST /api/analyze`; reads the
+  server-only `OPENAI_API_KEY`.
+- `server/analyze.js` — Request validation, prompt assembly, rate limiting and
+  the OpenAI call. Shared by the Vercel Function and the Vite dev server.
+
 ## Application Source (`src/`)
 
 - `src/main.jsx` — React entry point.
@@ -26,7 +33,9 @@ This manifest tracks major repository artifacts and governance files.
 
 ### Library (`src/lib/`)
 
-- `api.js` — `fetchWithRetry` utility with exponential backoff.
+- `api.js` — `fetchWithRetry` utility with exponential backoff (client
+  errors such as 400/413 are not retried).
+- `images.js` — Downscales images to OpenAI's high-detail size before upload.
 - `constants.js` — Modes, platforms, detail levels, default configs.
 - `prompts.js` — System/user prompt builders and response parser.
 - `tokens.js` — VASEY/AI design tokens (colors, borders, effects).
@@ -34,7 +43,10 @@ This manifest tracks major repository artifacts and governance files.
 ### Tests (`src/test/`)
 
 - `setup.js` — Test environment setup (jest-dom matchers).
-- `api.test.js` — API utility tests (5 tests).
+- `api.test.js` — API utility tests.
+- `analyze.server.test.js` — Server route validation, OpenAI call and
+  key-leak regression tests.
+- `images.test.js` — Image downscale sizing tests.
 - `App.test.jsx` — App component rendering tests (13 tests).
 - `constants.test.js` — Constants validation tests (5 tests).
 - `prompts.test.js` — Prompt builder and parser tests (18 tests).
@@ -52,7 +64,9 @@ This manifest tracks major repository artifacts and governance files.
 
 ## Build & Config
 
-- `vite.config.js` — Vite and Vitest configuration.
+- `vite.config.js` — Vite and Vitest configuration, plus the dev-only
+  `/api/analyze` middleware.
+- `vercel.json` — Build settings and the `/api/analyze` function timeout.
 - `eslint.config.js` — ESLint 9 flat config with React plugins.
 - `scripts/generate-icons.mjs` — Icon asset generator (sharp). Treats the two
   root SVGs as the single source of truth: copies them into `public/` and

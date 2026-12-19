@@ -73,8 +73,11 @@ cp .env.example .env
 Edit `.env` and add your OpenAI API key:
 
 ```bash
-VITE_OPENAI_API_KEY=your_openai_api_key_here
+OPENAI_API_KEY=your_openai_api_key_here
 ```
+
+The key is read on the server only. `npm run dev` serves `/api/analyze`
+through Vite dev middleware using the same handler as production.
 
 ### Run
 
@@ -105,10 +108,23 @@ Documented in [`.env.example`](.env.example):
 
 | Variable | Description |
 |----------|-----------|
-| `VITE_OPENAI_API_KEY` | OpenAI API key for visual analysis (GPT-5 mini) |
+| `OPENAI_API_KEY` | OpenAI API key for visual analysis (GPT-5 mini). Server-side only. |
 
-For Vercel deployment, add `VITE_OPENAI_API_KEY` as an environment variable in
-your project settings. Also update Open Graph URLs in `index.html` to match
+For Vercel deployment, add `OPENAI_API_KEY` as an environment variable in your
+project settings. Do not use a `VITE_` prefix for it: Vite builds every
+`VITE_*` value into the public JavaScript bundle.
+
+### API route
+
+The browser never talks to OpenAI. It posts the selected mode, platform,
+detail level and images to `POST /api/analyze` (`api/analyze.js`, a Vercel
+Function). The server (`server/analyze.js`) validates the input, builds the
+prompts, fixes the model and token budget, and calls OpenAI with the key from
+`OPENAI_API_KEY`. It rejects cross-origin browser requests and applies a
+best-effort per-instance limit of 10 requests per minute per client; add a
+Vercel Firewall rate-limit rule on `/api/analyze` for a durable limit. Images
+are downscaled in the browser to OpenAI's high-detail size (768px short side,
+2048px long side) to stay under the 4.5 MB request limit of Vercel Functions. Also update Open Graph URLs in `index.html` to match
 your production domain (`og:url`, `og:image`, `twitter:image`).
 
 ## Repository Structure
@@ -134,6 +150,7 @@ your production domain (`og:url`, `og:image`, `twitter:image`).
 │   │   └── VariationControls.jsx   # Variation axis sliders
 │   ├── lib/
 │   │   ├── api.js                  # fetchWithRetry utility
+│   │   ├── images.js               # Client-side image downscale for the API
 │   │   ├── constants.js            # Modes, platforms, detail levels
 │   │   ├── prompts.js              # System/user prompt builders & parser
 │   │   └── tokens.js               # VASEY/AI design tokens

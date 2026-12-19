@@ -67,7 +67,7 @@ jobs:
         run: npm ci
 
       - name: Lint
-        run: npx eslint src/
+        run: npx eslint src/ api/ server/
 
       - name: Test
         run: npx vitest run
